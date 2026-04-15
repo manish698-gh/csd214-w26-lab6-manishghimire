@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Magazine Management</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: header}"></div>
+
+<h1>Magazine Management</h1>
+
+<!-- Fix the add button link -->
+<a th:href="@{/magazines/new}">
+    <button type="button">+ Add New Magazine</button>
+</a>
+<br/><br/>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Copies</th>
+        <th>Order Qty</th>
+        <th>Current Issue</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="magazine : ${magazines}">
+        <td th:text="${magazine.id}">1</td>
+        <td th:text="${magazine.title}">Title</td>
+        <td th:text="'$' + ${magazine.price}">$0.00</td>
+        <td th:text="${magazine.copies}">0</td>
+        <td th:text="${magazine.orderQty}">0</td>
+        <td th:text="${#dates.format(magazine.currentIssue, 'yyyy-MM-dd')}">Date</td>
+        <td>
+            <a th:href="@{/magazines/edit/{id}(id=${magazine.id})}">Edit</a> |
+            <a th:href="@{/magazines/delete/{id}(id=${magazine.id})}"
+               onclick="return confirm('Are you sure?');">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br/>
+<a th:href="@{/inventory}">Back to Main Inventory</a>
+</body>
+</html>

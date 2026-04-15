@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+</head>
+<body>
+
+<nav th:fragment="header" style="background-color: #333; padding: 10px; margin-bottom: 20px;">
+
+    <style>
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+            font-family: sans-serif;
+        }
+        .nav-link:hover {
+            text-decoration: underline;
+            color: #4CAF50;
+        }
+    </style>
+
+    <a class="nav-link" th:href="@{/inventory}">🛒 Main Store Inventory</a>
+    <a class="nav-link" th:href="@{/books}">📚 Manage Books</a>
+    <a class="nav-link" th:href="@{/magazines}">📰 Manage Magazines</a>
+
+</nav>
+
+</body>
+</html>

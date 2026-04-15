@@ -1,17 +1,26 @@
-## Lab 6 Reflection
+## Lab 7 Reflection Questions
 
-1. **The Vanishing Act:**
-Spring Data JPA automatically generates repository implementations based on method names. 
-No manual code needed.
+### 1. The Hidden ID
+What would happen if you forgot to include `<input type="hidden" th:field="*{id}" />` when editing an existing magazine?
 
-2. **The Power of Annotations:** 
-Without @Service, Spring wouldn't detect the class as a bean - dependency injection would fail.
+**Answer:** Without the hidden ID field, Spring would create a NEW magazine instead of updating the existing one, resulting in duplicate records.
 
-3. **Constructor Injection vs. New:**
-Constructor injection allows Spring to manage dependencies; 'new' creates tight coupling.
+### 2. The PRG Pattern
+Why does our save method return "redirect:/magazines" instead of just returning the "magazine-list" HTML template directly?
 
-4. **Profiles vs. Lab 5 Menu:** 
-Profiles are declarative and environment-specific, making deployment simpler.
+**Answer:** The Post/Redirect/Get pattern prevents duplicate form submissions when users refresh the page. It redirects to a GET request after a POST.
 
-5. **Nested Dependency Injection:** 
-Spring automatically injects DiscountService into BookstoreService.
+### 3. Data Binding
+What is the purpose of the @ModelAttribute annotation?
+
+**Answer:** @ModelAttribute automatically maps HTML form fields to Java object properties, saving manual request parameter extraction.
+
+### 4. Fragments
+What is the primary benefit of the th:replace fragment approach?
+
+**Answer:** Fragments provide a single source of truth for common UI elements. Change one file, update all pages.
+
+### 5. Spring Profiles (Part F)
+Why is it a security risk to hardcode MySQL credentials in application.properties?
+
+**Answer:** Credentials would be committed to version control, visible to anyone with repo access, and mixing environments becomes risky.
